@@ -1,0 +1,16 @@
+venv/
+dataset/
+demo/
+models/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+*.db
+runs/pcb_v1-3/*.png
+runs/pcb_v1-3/*.jpg
+runs/pcb_v1-3/*.csv
+runs/pcb_v1-3/*.yaml
+runs/pcb_v1-3/weights/last.pt
+test_api.py
+uvicorn.log

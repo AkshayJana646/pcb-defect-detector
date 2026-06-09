@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCB Defect Detector</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>PCB Defect Detector</h1>
+        <p>Upload a PCB image to detect manufacturing defects using YOLOv8</p>
+    </header>
+
+    <main>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div class="drop-zone" id="dropZone">
+                <div class="drop-zone-content">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <p>Drag and drop a PCB image here</p>
+                    <span>or</span>
+                    <button class="browse-btn" id="browseBtn">Browse File</button>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+            </div>
+
+            <!-- Confidence Slider -->
+            <div class="slider-container">
+                <label for="confidenceSlider">
+                    Confidence Threshold: <span id="confidenceValue">0.40</span>
+                </label>
+                <input type="range" id="confidenceSlider" min="0.1" max="0.9" step="0.05" value="0.4">
+                <div class="slider-labels">
+                    <span>More detections</span>
+                    <span>Fewer false positives</span>
+                </div>
+            </div>
+
+            <!-- Detect Button -->
+            <button class="detect-btn" id="detectBtn" disabled>
+                Detect Defects
+            </button>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" hidden>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="stat-value" id="totalDefects">0</span>
+                    <span class="stat-label">Defects Found</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="inferenceTime">0ms</span>
+                    <span class="stat-label">Inference Time</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="modelName">YOLOv8n</span>
+                    <span class="stat-label">Model</span>
+                </div>
+            </div>
+
+            <!-- Images Side by Side -->
+            <div class="images-container">
+                <div class="image-card">
+                    <h3>Original</h3>
+                    <img id="originalImage" src="" alt="Original PCB">
+                </div>
+                <div class="image-card">
+                    <h3>Detected Defects</h3>
+                    <img id="annotatedImage" src="" alt="Annotated PCB">
+                </div>
+            </div>
+
+            <!-- Defect Summary Cards -->
+            <div class="defect-summary">
+                <h3>Defect Breakdown</h3>
+                <div class="defect-cards" id="defectCards"></div>
+                <div class="no-defects" id="noDefects" hidden>
+                    <p>✅ No defects detected above confidence threshold</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="spinner"></div>
+            <p>Running inference...</p>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>PCB Defect Detector — YOLOv8 · FastAPI · RTX 3060 Ti</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

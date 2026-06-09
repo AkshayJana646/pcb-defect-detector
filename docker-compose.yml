@@ -1,0 +1,13 @@
+services:
+  pcb-detector:
+    build: .
+    ports:
+      - "8001:8001"
+    environment:
+      - MODEL_FORMAT=onnx
+      - DB_PATH=/app/data/detections.db
+    volumes:
+      - detections-db:/app/data
+
+volumes:
+  detections-db:

@@ -1,0 +1,9 @@
+venv/
+runs/
+dataset/
+__pycache__/
+*.pt
+*.onnx
+.env
+*.pyc
+.DS_Store
